@@ -1,0 +1,109 @@
+#pragma once
+
+#include <stdint.h>
+
+
+/* SYS addr */
+void op_0NNN(void);
+
+/*  CLS */
+void op_00E0(void);
+
+/*   RET */
+void op_00EE(uint8_t *sp, uint16_t *pc, uint16_t *stk[]);
+
+/*  JP addr */
+void op_1nnn(uint16_t *pc, uint16_t addr);
+
+/*  CALL addr */
+void op_2nnn(uint8_t *sp, uint16_t *stk[], uint16_t *pc, uint16_t *addr);
+
+/*  SE Vx, byte */
+void op_3xkk(uint8_t *pc, uint8_t *reg, uint8_t value);
+
+/*  SNE Vx, byte */
+void op_4xkk(uint8_t *pc, uint8_t *reg, uint8_t value);
+
+/*  SE Vx, Vy */
+void op_5xy0(uint8_t *pc, uint8_t *reg, uint8_t *reg2);
+
+/*  LD Vx, byte */
+void op_6xkk(uint8_t *reg, uint8_t value);
+
+/*  ADD Vx, byte */
+void op_7xkk(uint8_t *reg, uint8_t value);
+
+/*  LD Vx, Vy */
+void op_8xy0(uint8_t *reg, uint8_t *reg2);
+
+/*  OR Vx, Vy */
+void op_8xy1(uint8_t *reg, uint8_t *reg2);
+
+/*  AND Vx, Vy */
+void op_8xy2(uint8_t *reg, uint8_t *reg2);
+
+/*  XOR Vx, Vy */
+void op_8xy3(uint8_t *reg, uint8_t *reg2);
+
+/*  ADD Vx, Vy */
+void op_8xy4(uint8_t *reg, uint8_t *reg2, uint8_t *rflag);
+
+/*  SUB Vx, Vy */ // ------------- IMPLEMENTAR FLAG
+void op_8xy5(uint8_t *reg, uint8_t *reg2, uint8_t *flag);
+
+/*  SHR Vx {, Vy} */
+void op_8xy6(void);
+
+/*  SUBN Vx, Vy */
+void op_8xy7(void);
+
+/*  SHL Vx {, Vy} */
+void op_8xyE(void);
+
+/*  SNE Vx, Vy */
+void op_9xy0(uint8_t *reg_x, uint8_t *reg_y, uint16_t *pc);
+
+/* LD I, addr */
+void op_Annn(uint16_t *reg_i, uint16_t *addr);
+
+/* JP V0, addr */ // --------------------------------------- Tratar overflow de addr de memória
+void op_Bnnn(uint8_t *reg_v0, uint16_t *pc, uint16_t *addr);
+
+/* RND Vx, byte */
+void op_Cxkk(uint8_t *reg_x, uint16_t *kk);
+
+/* DRW Vx, Vy, nibble */  //----------------------------------------------- Implementar screen
+void op_Dxyn(void);
+
+/* SKP Vx */     //------------------------------------------------------ Implementar keyboard
+void op_Ex9E(void);
+
+/* SKNP Vx */   //------------------------------------------------------ Implementar keyboard
+void op_ExA1(void);
+
+/* LD Vx, DT */
+void op_Fx07(void);
+
+/* LD Vx, K*/
+void op_Fx0A(void);
+
+/* LD DT, Vx */
+void op_Fx15(void);
+
+/* LD ST, Vx */
+void op_Fx18(void);
+
+/* ADD I, Vx */
+void op_Fx1E(uint16_t *reg_i, uint8_t *reg_x);
+
+/* LD F, Vx */
+void op_Fx29(void);
+
+/* LD B, Vx */
+void op_Fx33(void);
+
+/* LD [I], Vx */
+void op_Fx55(uint16_t *reg_f[], uint8_t *MEM[], uint16_t *reg_i, uint8_t reg);
+
+/* LD Vx, [I] */
+void op_Fx65(uint16_t *reg_f[], uint8_t *MEM[], uint16_t *reg_i, uint8_t reg);
