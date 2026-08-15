@@ -1,8 +1,8 @@
 #include <stdio.h>
 #include <stdint.h>
-#include "opcades.h"
+#include "opcodes.h"
 #include "registers.h"
-#include "alu.h"
+#include "input.h"
 
 int decode(uint16_t data)
 {
@@ -48,13 +48,14 @@ int decode(uint16_t data)
         break;
     
     case 0x6:
-        printf("KK = %X\n", ((data >> 8) & 0xF));
+        printf("KK = %04X\n", ((data >> 8) & 0xF));
         op_6xkk(&reg_file[((data >> 8) & 0xF)], (data & 0x00FF));
         break;
 
     case 0x7:
         {
         uint8_t op1 = ((data >> 8) & 0xF); // Vx
+        printf("x de 7xkk = %d\n", op1);
         uint8_t op2 = data & 0x00FF;       // Byte
         op_7xkk(&reg_file[op1], op2);
         }
@@ -88,13 +89,17 @@ int decode(uint16_t data)
         break;
 
     case 0xE:
-        return 1;
-        break;
-
+        op_ExA1(&PC, &keyboad[0], &reg_file[((data >> 8) & 0xF)]);
+        return 0;
+        
     case 0xF:
         uint8_t vx = ((data >> 8) & 0xF);
         switch ((data & 0xFF))
         {
+            case 0x07:
+            op_Fx07(&reg_file[vx], &DT);
+            break;
+
         case 0x15:
             op_Fx15(&DT, &reg_file[vx]);
             break;

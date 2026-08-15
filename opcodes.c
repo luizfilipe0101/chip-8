@@ -1,5 +1,6 @@
 #include <stdint.h>
 #include <stdlib.h>
+#include <stdio.h>
 
 /* SYS addr */
 void op_0NNN(void)
@@ -62,6 +63,8 @@ void op_6xkk(uint8_t *reg, uint8_t value)
 /*  ADD Vx, byte */
 void op_7xkk(uint8_t *reg, uint8_t value)
 {
+    printf("registrador: %04X\n", *reg);
+    printf("Valor: %04X\n", value);
     *reg += value;
 }
 
@@ -98,7 +101,7 @@ void op_8xy4(uint8_t *reg, uint8_t *reg2, uint8_t *rflag)
 }
 
 /*  SUB Vx, Vy */ // ------------- IMPLEMENTAR FLAG
-void op_8xy5(uint8_t *reg, uint8_t *reg2, uint8_t *flag)
+void op_8xy5(uint8_t *reg, uint8_t *reg2, uint8_t *rflag)
 {
     *reg -= *reg2;
 }
@@ -158,15 +161,15 @@ void op_Ex9E(void)
 }
 
 /* SKNP Vx */   //------------------------------------------------------ Implementar keyboard
-void op_ExA1(void)
+void op_ExA1(uint16_t *PC, uint8_t *key, uint8_t *reg)
 {
-
+    *PC += (*reg == *key) ? 3 : 1; 
 }
 
 /* LD Vx, DT */
-void op_Fx07(void)
+void op_Fx07(uint8_t *reg, uint8_t *dt)
 {
-
+    *reg = *dt;
 }
 
 /* LD Vx, K*/

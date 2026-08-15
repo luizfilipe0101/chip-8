@@ -8,6 +8,11 @@ date: 12/08/2026
 0x200 - 0xFFF   ----> Program    [Standard]
 0x000 - 0x1FF   ----> Reserved   [Interpretor]
 
+*******-- KEYBOARD MAP --******
+
+
+
+
 *******-- REGISTERS MAP --******
 
 V0 to VF -- 16 bits
@@ -56,6 +61,8 @@ int main(int argc, char **argv)
     uint16_t data = 0;
     load_rom(argv[1]);
     uint8_t run = 0;
+
+    printf("argc = %d\n", argc);
     
     while (!run)
     {
@@ -115,6 +122,7 @@ uint16_t fetch(void)
     return data;
 }
 
+
 void debug(void)
 {
     const char *debug = 
@@ -133,7 +141,12 @@ void debug(void)
     "IR = %X          PC = %X      SP = %d\n"
     "*********************************\n";
 
-    printf(debug, reg_file[0], reg_file[1], reg_file[2], reg_file[3], reg_file[4],
-    reg_file[5], reg_file[6], reg_file[7], reg_file[8], reg_file[9],
-    reg_file[10], reg_file[11], reg_file[12], reg_file[13], reg_file[14], reg_file[15], STK[0], STK[1], STK[2], STK[3], IR, PC, SP);
+    printf(debug, 
+        reg_file[0x0], reg_file[0x6], reg_file[0xC],
+        reg_file[0x1], reg_file[0x7], reg_file[0xD],
+        reg_file[0x2], reg_file[0x8], reg_file[0xE],
+        reg_file[0x3], reg_file[0x9], reg_file[0xF],
+        reg_file[0x4], reg_file[0xA],
+        reg_file[0x5], reg_file[0xB],
+        STK[0], STK[1], STK[2], STK[3], IR, PC, SP);
 }
