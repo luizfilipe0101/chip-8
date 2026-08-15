@@ -1,7 +1,6 @@
 #include <stdint.h>
 #include <stdlib.h>
 
-
 /* SYS addr */
 void op_0NNN(void)
 {
@@ -15,10 +14,11 @@ void op_00E0(void)
 }
 
 /*   RET */
-void op_00EE(uint8_t *sp, uint16_t *pc, uint16_t *stk[])
+void op_00EE(int8_t *sp, uint16_t *pc, uint16_t *stk)
 {
-    *pc = *stk[*sp];
-    *sp--;
+    *pc = stk[*sp];
+    stk[*sp] = 0;
+    (*sp)--;
 }
 
 /*  JP addr */
@@ -28,29 +28,29 @@ void op_1nnn(uint16_t *pc, uint16_t addr)
 }
 
 /*  CALL addr */
-void op_2nnn(uint8_t *sp, uint16_t *stk[], uint16_t *pc, uint16_t *addr)
+void op_2nnn(int8_t *sp, uint16_t *stk, uint16_t *pc, uint16_t addr)
 {
-    *sp++;
-    *stk[*sp] = *pc;
-    *pc = *addr;
+    (*sp)++;
+    stk[*sp] = *pc + 1;
+    *pc = addr;
 }
 
 /*  SE Vx, byte */
-void op_3xkk(uint8_t *pc, uint8_t *reg, uint8_t value)
+void op_3xkk(uint16_t *pc, uint8_t *reg, uint8_t value)
 {
-    *pc = *reg == value ? *pc += 2 : *pc;
+    *pc += (*reg == value) ?  3 : 1;
 }
 
 /*  SNE Vx, byte */
-void op_4xkk(uint8_t *pc, uint8_t *reg, uint8_t value)
+void op_4xkk(uint16_t *pc, uint8_t *reg, uint8_t value)
 {
-    *pc = *reg != value ? *pc += 2 : *pc;
+    *pc += (*reg != value) ? 3 : 1;
 }
 
 /*  SE Vx, Vy */
 void op_5xy0(uint8_t *pc, uint8_t *reg, uint8_t *reg2)
 {
-    *pc = *reg == *reg2 ? *pc += 2 : *pc;
+    *pc += (*reg == *reg2) ? 2 : 0;
 }
 
 /*  LD Vx, byte */
@@ -124,13 +124,13 @@ void op_8xyE(void)
 /*  SNE Vx, Vy */
 void op_9xy0(uint8_t *reg_x, uint8_t *reg_y, uint16_t *pc)
 {
-    *pc = *reg_x != *reg_y ? *pc +2 : *pc;
+    *pc += (*reg_x != *reg_y) ? 2 : 0;
 }
 
 /* LD I, addr */
-void op_Annn(uint16_t *reg_i, uint16_t *addr)
+void op_Annn(uint16_t *reg_i, uint16_t addr)
 {
-    *reg_i = *addr;
+    *reg_i = addr;
 }
 
 /* JP V0, addr */ // --------------------------------------- Tratar overflow de addr de memória
@@ -140,9 +140,9 @@ void op_Bnnn(uint8_t *reg_v0, uint16_t *pc, uint16_t *addr)
 }
 
 /* RND Vx, byte */
-void op_Cxkk(uint8_t *reg_x, uint16_t *kk)
+void op_Cxkk(uint8_t *reg_x, uint16_t kk)
 {
-    *reg_x = rand() & *kk;
+    *reg_x = rand() & kk;
 }
 
 /* DRW Vx, Vy, nibble */  //----------------------------------------------- Implementar screen
@@ -176,9 +176,9 @@ void op_Fx0A(void)
 }
 
 /* LD DT, Vx */
-void op_Fx15(void)
+void op_Fx15(uint8_t *dt, uint8_t *reg)
 {
-
+    *dt = *reg;
 }
 
 /* LD ST, Vx */

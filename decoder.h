@@ -2,4 +2,4 @@
 
 #include <stdint.h>
 
-void decode(uint16_t data);
+int decode(uint16_t data);

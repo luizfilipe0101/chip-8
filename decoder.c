@@ -1,13 +1,117 @@
 #include <stdio.h>
 #include <stdint.h>
+#include "opcades.h"
 #include "registers.h"
 #include "alu.h"
 
-void decode(uint16_t data)
+int decode(uint16_t data)
 {
-    uint16_t data_dec;
-    uint16_t code = 0;
+    
+    printf("OPCODE = %04X\n", data);
+    uint8_t code  = (data >> 12);
 
-    code = (data >> 12);
+    if (!data)
+        return 1;
+
+    if(data == 0x00EE)
+    {
+        op_00EE(&SP, &PC, &STK[0]);
+        return 0;
+    }
+
+    switch (code)
+    {
+    case 0x0:
+        
+        break;
+
+    case 0x1:
+        op_1nnn(&PC, (data & 0x0FFF));
+        return 0;
+
+    case 0x2:
+        op_2nnn(&SP, STK, &PC, (data & 0x0FFF));
+        return 0;
+
+    case 0x3:
+        uint8_t x = ((data >> 8) & 0xF);
+        uint8_t kk = data & 0xFF;
+        op_3xkk(&PC, &reg_file[x], kk);
+        return 0;
+
+    case 0x4:
+        op_4xkk(&PC, &reg_file[((data >> 8) & 0xF)], (data & 0xFF));
+        return 0;
+    
+    case 0x5:
+        return 1;
+        break;
+    
+    case 0x6:
+        printf("KK = %X\n", ((data >> 8) & 0xF));
+        op_6xkk(&reg_file[((data >> 8) & 0xF)], (data & 0x00FF));
+        break;
+
+    case 0x7:
+        {
+        uint8_t op1 = ((data >> 8) & 0xF); // Vx
+        uint8_t op2 = data & 0x00FF;       // Byte
+        op_7xkk(&reg_file[op1], op2);
+        }
+        break;
+
+    case 0x8:
+        return 1;
+        break;
+
+    case 0x9:
+        return 1;
+        break;
+
+    case 0xA:
+        {
+        uint16_t addr = data & 0x0FFF;
+        op_Annn(&IR, addr);
+        }
+        break;
+
+    case 0xB:
+        return 1;
+        break;
+
+    case 0xC:
+        op_Cxkk(&reg_file[((data >> 8) & 0xF)], (data & 0xFF));
+        break;
+
+    case 0xD:
+        
+        break;
+
+    case 0xE:
+        return 1;
+        break;
+
+    case 0xF:
+        uint8_t vx = ((data >> 8) & 0xF);
+        switch ((data & 0xFF))
+        {
+        case 0x15:
+            op_Fx15(&DT, &reg_file[vx]);
+            break;
+
+        case 0x1E:
+            op_Fx1E(&IR, &reg_file[vx]);
+            break;
+        
+        default:
+            return 1;
+        }
+        break;   
+            
+    }
+
+    PC++;
+
+    return 0;
 
 }
