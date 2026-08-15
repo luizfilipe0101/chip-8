@@ -63,8 +63,6 @@ void op_6xkk(uint8_t *reg, uint8_t value)
 /*  ADD Vx, byte */
 void op_7xkk(uint8_t *reg, uint8_t value)
 {
-    printf("registrador: %04X\n", *reg);
-    printf("Valor: %04X\n", value);
     *reg += value;
 }
 
@@ -143,7 +141,7 @@ void op_Bnnn(uint8_t *reg_v0, uint16_t *pc, uint16_t *addr)
 }
 
 /* RND Vx, byte */
-void op_Cxkk(uint8_t *reg_x, uint16_t kk)
+void op_Cxkk(uint8_t *reg_x, uint8_t kk)
 {
     *reg_x = rand() & kk;
 }

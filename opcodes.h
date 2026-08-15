@@ -70,7 +70,7 @@ void op_Annn(uint16_t *reg_i, uint16_t addr);
 void op_Bnnn(uint8_t *reg_v0, uint16_t *pc, uint16_t *addr);
 
 /* RND Vx, byte */
-void op_Cxkk(uint8_t *reg_x, uint16_t kk);
+void op_Cxkk(uint8_t *reg_x, uint8_t kk);
 
 /* DRW Vx, Vy, nibble */  //----------------------------------------------- Implementar screen
 void op_Dxyn(void);
