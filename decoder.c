@@ -17,7 +17,11 @@ int decode(uint16_t data)
     {
         op_00EE(&SP, &PC, &STK[0]);
         return 0;
+    }else if (data == 0x00E0)
+    {
+        op_00E0();
     }
+    
 
     switch (code)
     {
@@ -62,7 +66,7 @@ int decode(uint16_t data)
         break;
 
     case 0x8:
-        return 1;
+        op_8xy0(&reg_file[(data & 0xF00)], reg_file[(data & 0x0F0)]);
         break;
 
     case 0x9:
@@ -85,12 +89,17 @@ int decode(uint16_t data)
         break;
 
     case 0xD:
-        
+        uint8_t v_x = ((data >> 8) & 0x0F);
+        uint8_t v_y = ((data >> 4) & 0x0F);
+        uint8_t n  = (data & 0x0F);
+
+        op_Dxyn(reg_file[v_x],reg_file[v_y], n, IR, VRAM, MEM, &reg_file[15]);
         break;
 
     case 0xE:
         op_ExA1(&PC, &keyboad[0], &reg_file[((data >> 8) & 0xF)]);
-        return 0;
+        break;
+        //return 0;
         
     case 0xF:
         uint8_t vx = ((data >> 8) & 0xF);

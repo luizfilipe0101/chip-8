@@ -19,7 +19,7 @@ void op_1nnn(uint16_t *pc, uint16_t addr);
 void op_2nnn(int8_t *sp, uint16_t *stk, uint16_t *pc, uint16_t addr);
 
 /*  SE Vx, byte */
-void op_3xkk(uint16_t *pc, uint8_t *reg, uint8_t value);
+void op_3xkk(uint16_t *pc, const uint8_t *reg, uint8_t value);
 
 /*  SNE Vx, byte */
 void op_4xkk(uint16_t *pc, uint8_t *reg, uint8_t value);
@@ -34,7 +34,7 @@ void op_6xkk(uint8_t *reg, uint8_t value);
 void op_7xkk(uint8_t *reg, uint8_t value);
 
 /*  LD Vx, Vy */
-void op_8xy0(uint8_t *reg, uint8_t *reg2);
+void op_8xy0(uint8_t *reg, uint8_t reg2);
 
 /*  OR Vx, Vy */
 void op_8xy1(uint8_t *reg, uint8_t *reg2);
@@ -73,7 +73,7 @@ void op_Bnnn(uint8_t *reg_v0, uint16_t *pc, uint16_t *addr);
 void op_Cxkk(uint8_t *reg_x, uint8_t kk);
 
 /* DRW Vx, Vy, nibble */  //----------------------------------------------- Implementar screen
-void op_Dxyn(void);
+void op_Dxyn(uint8_t regx, uint8_t regy, uint8_t n, uint16_t ir, uint8_t *vram, uint8_t *mem, uint8_t *vf);
 
 /* SKP Vx */     //------------------------------------------------------ Implementar keyboard
 void op_Ex9E(void);

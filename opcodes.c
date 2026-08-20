@@ -1,6 +1,8 @@
 #include <stdint.h>
 #include <stdlib.h>
 #include <stdio.h>
+#include "raylib/include/raylib.h"
+#include "core.h"
 
 /* SYS addr */
 void op_0NNN(void)
@@ -37,7 +39,7 @@ void op_2nnn(int8_t *sp, uint16_t *stk, uint16_t *pc, uint16_t addr)
 }
 
 /*  SE Vx, byte */
-void op_3xkk(uint16_t *pc, uint8_t *reg, uint8_t value)
+void op_3xkk(uint16_t *pc, const uint8_t *reg, uint8_t value)
 {
     *pc += (*reg == value) ?  3 : 1;
 }
@@ -67,9 +69,9 @@ void op_7xkk(uint8_t *reg, uint8_t value)
 }
 
 /*  LD Vx, Vy */
-void op_8xy0(uint8_t *reg, uint8_t *reg2)
+void op_8xy0(uint8_t *reg, uint8_t reg2)
 {
-    *reg = *reg2;
+    *reg = reg2;
 }
 
 /*  OR Vx, Vy */
@@ -147,9 +149,32 @@ void op_Cxkk(uint8_t *reg_x, uint8_t kk)
 }
 
 /* DRW Vx, Vy, nibble */  //----------------------------------------------- Implementar screen
-void op_Dxyn(void)
-{
+void op_Dxyn(uint8_t regx, uint8_t regy, uint8_t n, uint16_t ir, uint8_t *vram, uint8_t *mem, uint8_t *vf)
+{   
+    uint8_t *p;
 
+    p = malloc(sizeof(n));
+
+    for(int i = 0; i < n; i++)
+    {
+        p[i] = mem[ir + i];
+    }
+
+    printf("Vx: %X\nVy: %X\nN: %d\nIR: %04X\n", regx, regy, n, ir);
+
+    for(int i = 0; i < n; i++)
+    {
+        printf("\n");
+        for(int j = 7; j >= 0; j--)
+            ((p[i] >> j) & 0x01) ? printf("1") : printf("0");
+    }
+
+    printf("\n");
+
+    load_sprite(regx, regy, p, n, vram, vf);
+ 
+
+    free(p);
 }
 
 /* SKP Vx */     //------------------------------------------------------ Implementar keyboard
@@ -161,7 +186,7 @@ void op_Ex9E(void)
 /* SKNP Vx */   //------------------------------------------------------ Implementar keyboard
 void op_ExA1(uint16_t *PC, uint8_t *key, uint8_t *reg)
 {
-    *PC += (*reg == *key) ? 3 : 1; 
+    //*PC += (*reg == *key) ? 3 : 1; 
 }
 
 /* LD Vx, DT */
